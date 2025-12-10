@@ -2,16 +2,58 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.common.tools</groupId>
-  <artifactId>spsc-safe-queue</artifactId>
+  <artifactId>low-latency-tools</artifactId>
   <version>1.0.0</version>
   <build>
     <plugins>
       <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.1</version>
+        <configuration>
+          <mainClass>com.common.tools.CachedNanoClock</mainClass>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>com.github.maven-nar</groupId>
+        <artifactId>nar-maven-plugin</artifactId>
+        <version>3.10.1</version>
+        <extensions>true</extensions>
+        <executions>
+          <execution>
+            <goals>
+              <goal>nar-testCompile</goal>
+              <goal>nar-unpack</goal>
+              <goal>nar-system-generate</goal>
+              <goal>nar-gnu-resources</goal>
+              <goal>nar-resources</goal>
+              <goal>nar-download</goal>
+              <goal>nar-vcproj</goal>
+              <goal>nar-gnu-process</goal>
+              <goal>nar-gnu-configure</goal>
+              <goal>nar-gnu-make</goal>
+              <goal>nar-process-libraries</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <c>
+            <debug>true</debug>
+          </c>
+          <libraries>
+            <library>
+              <type>jni</type>
+              <narSystemPackage>com.common.tools.jni</narSystemPackage>
+            </library>
+          </libraries>
+        </configuration>
+      </plugin>
+      <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <source>21</source>
-          <target>21</target>
+          <source>22</source>
+          <target>22</target>
         </configuration>
       </plugin>
       <plugin>
